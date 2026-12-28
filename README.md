@@ -21,11 +21,14 @@ the student doesn't follow.
 > **Operational consequence: no network, no tutor and no search.** A
 > `DEEPINFRA_API_KEY` is required.
 
-> **Out of scope, and measured.** Solving exercises and mathematics. A de-risking
-> experiment (`exp5`, July 2026) showed a local 7B had capped out there (grading
-> ~78%, math ~75%) and scaffolding didn't rescue it. The product focuses on what it
-> does well: **conceptual understanding**. SymPy remains only as optional
-> verification.
+> **Exercises: dropped, then brought back with a CAS in charge of the result.** A
+> de-risking experiment (`exp5`, July 2026) showed a local 7B model had capped out
+> on mathematics (grading ~78%, math ~75%) and scaffolding didn't rescue it, so
+> exercise-solving was cut. After the move to a larger remote model it returned in
+> August 2026: the tutor works an exercise through to the end, and in exercise mode
+> (`/api/ejercicio`) **SymPy decides the result while the model writes the
+> explanation**. Known gap: arithmetic done inline in free-form chat is not
+> machine-verified.
 
 ## Architecture: typed dual-corpus RAG
 
@@ -117,13 +120,15 @@ pnpm dev
 - [x] Typed retrieval (content + pedagogy by objective/semantics)
 - [x] **Facilitator** prompt with adaptive teaching (`TEACHING_SYSTEM`, `teaching.ts`)
 - [x] **E2E pilot** (Natural Sciences, 1st grade): `pnpm --filter @tutor-ia/eval pilot-session`
+- [x] Web route (`/api/chat`) wired to the teaching path
+- [x] Exercise mode with SymPy-verified results (`mate-sympy.ts`, `/api/ejercicio`)
 - [ ] Pedagogical quality / adaptivity evals (`exp6`)
-- [ ] Wire the web route (`/api/chat`) to the teaching path
 - [ ] Batch ingestion (480 books)
+- [ ] Machine-check arithmetic in free-form chat answers
 
-**De-risked and dropped:** solving exercises / mathematics (`exp5`) — out of scope.
-
-Anti-hallucination: [docs/anti-alucinaciones.md](docs/anti-alucinaciones.md) · Detailed status: `HANDOFF.md`
+Anti-hallucination: [docs/anti-alucinaciones.md](docs/anti-alucinaciones.md) ·
+Working log, in Spanish: [`HANDOFF.md`](HANDOFF.md) · How this repo was made
+public without publishing the textbooks: [docs/publicar-el-repo.md](docs/publicar-el-repo.md)
 
 ## Licence and third-party material
 

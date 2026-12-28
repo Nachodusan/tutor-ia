@@ -1,5 +1,13 @@
 # HANDOFF — Tutor IA (para retomar en un chat nuevo)
 
+> **Si llegaste desde GitHub:** esto es la bitácora de trabajo del proyecto, no
+> documentación de usuario. Está escrita para retomar entre sesiones y refleja
+> el estado al 2026-08-29. Dos cosas cambiaron desde entonces y valen por sobre
+> lo que diga abajo: el repo es **público** (noviembre de 2026) y el corpus **ya
+> no cuelga de un release** — vive fuera de GitHub. El detalle, en
+> [docs/publicar-el-repo.md](docs/publicar-el-repo.md); la presentación del
+> proyecto, en el [README](README.md).
+
 > Estado al **2026-08-29**. Corre en la Mac del usuario (**Apple M4, 16 GB**).
 > Proyecto en `<raíz del repo>`. Rama **`main`**.
 > **El código ya está en git remoto**: `github.com/Nachodusan/tutor-ia`, PRIVADO, `main` por

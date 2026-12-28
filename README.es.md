@@ -19,12 +19,14 @@ no comprende.
 > el retrieval seguía andando con embeddings locales; hoy el alumno se queda sin
 > nada. Hace falta `DEEPINFRA_API_KEY`.
 
-> **Fuera de scope (medido):** resolver ejercicios / matemática. El de-risking
-> (`exp5`, 2026-07) mostró que un 7B local tenía topada esa capacidad (grading
-> ~78%, math ~75%) y el scaffolding no la rescata. El producto se enfoca en lo que
-> hace bien: **facilitar la comprensión conceptual**. SymPy queda solo como
-> verificación opcional. (Aquel motor local ya no está en el proyecto y el script
-> `exp5` se borró junto con él; la decisión de scope se mantiene.)
+> **Ejercicios: se descartaron y volvieron, con un CAS a cargo del resultado.** El
+> de-risking (`exp5`, 2026-07) mostró que un 7B local tenía topada la matemática
+> (grading ~78%, math ~75%) y el scaffolding no la rescataba, así que resolver
+> ejercicios quedó fuera. Con el paso a un modelo remoto más grande volvió en
+> agosto de 2026: el tutor termina la cuenta, y en el modo ejercicio
+> (`/api/ejercicio`) **SymPy manda sobre el resultado y el modelo escribe la
+> explicación**. Lo que falta: la aritmética que el tutor hace dentro del chat
+> libre no la verifica una máquina.
 
 ## Arquitectura: RAG de doble corpus tipado
 
@@ -102,14 +104,15 @@ pnpm dev
 - [x] Retrieval tipado (contenido + pedagogía por OA/semántica)
 - [x] Prompt del **facilitador** con enseñanza adaptativa (`TEACHING_SYSTEM`, `teaching.ts`)
 - [x] **Piloto E2E** (Ciencias Naturales 1º Básico): `pnpm --filter @tutor-ia/eval pilot-session`
+- [x] Ruta web (`/api/chat`) conectada al teaching path
+- [x] Modo ejercicio con el resultado verificado por SymPy (`mate-sympy.ts`, `/api/ejercicio`)
 - [ ] Evals de calidad pedagógica / adaptatividad (`exp6`)
-- [ ] Wire del web route (`/api/chat`) al teaching path
 - [ ] Batch de ingesta (480 libros)
+- [ ] Verificar por máquina la aritmética de las respuestas del chat libre
 
-**De-riskeado y descartado:** resolver ejercicios / matemática (`exp5`) — fuera de
-scope. El script se borró junto con el proveedor local que medía; la conclusión queda.
-
-Anti-alucinaciones: [docs/anti-alucinaciones.md](docs/anti-alucinaciones.md) · Estado detallado: `HANDOFF.md`
+Anti-alucinaciones: [docs/anti-alucinaciones.md](docs/anti-alucinaciones.md) ·
+Bitácora de trabajo: [`HANDOFF.md`](HANDOFF.md) · Cómo se hizo público el repo
+sin publicar los libros: [docs/publicar-el-repo.md](docs/publicar-el-repo.md)
 
 ## Licencia y material de terceros
 

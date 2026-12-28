@@ -1,8 +1,20 @@
 # Publicar el repo — runbook
 
-Estado al 2026-11-07. El historial local ya está limpio; **el remoto todavía
-tiene el viejo** y el repo sigue privado. Falta un `push --force` y el cambio
-de visibilidad, los dos únicos pasos irreversibles.
+**El repo es público desde noviembre de 2026.** Este documento queda como
+registro de cómo se llegó y de qué se comprobó; no queda ningún paso pendiente.
+
+Comprobado contra GitHub el 2026-12-27:
+
+- el remoto tiene **una sola ref**, `main`, idéntica a la local: ni ramas viejas,
+  ni tags, ni releases, ni forks;
+- el `main` anterior a la limpieza **no se puede pedir por SHA** (la API responde
+  "No commit found"), así que el historial con los libros no quedó colgando;
+- `golden-texto --auditar --historial` recorre 1.039 blobs en todas las refs y
+  da limpio;
+- cero claves con patrón conocido en todo el historial;
+- el dump que colgaba del release está en `~/Documents/tutor-ia-corpus/` y su
+  sha256 coincide con el registrado (`69e969c5…4cc48`). **Ya no tiene copia
+  remota**: esa carpeta y `~/tutor-backups` están en el mismo disco.
 
 ## Lo que ya se hizo
 
@@ -37,14 +49,14 @@ Cómo se llegó, porque el camino importa para no repetirlo:
 Comprobado además: **cero claves** con patrón conocido en los 2.977 objetos del
 historial nuevo, y el repo bajó de 10,03 a 4,48 MiB.
 
-## Lo que falta
+## Los pasos irreversibles (hechos, en este orden)
 
 ### 1. Bajar el dump antes de borrarlo del release
 
 205 MB: la base entera, con los chunks de los libros, 339 conversaciones de
-alumnos y los hashes de contraseña. Hoy cuelga de un release del repo; cuando
-el repo pase a público, cuelga de un repo público. **Esto por sí solo anula
-todo lo anterior si se queda.**
+alumnos y los hashes de contraseña. Colgaba de un release del repo; con el
+repo público habría colgado de un repo público. **Eso por sí solo anulaba
+todo lo anterior si se quedaba.**
 
 ```
 mkdir -p ~/Documents/tutor-ia-corpus && gh release download corpus-2026-08-23 --repo Nachodusan/tutor-ia --dir ~/Documents/tutor-ia-corpus
@@ -56,7 +68,7 @@ shasum -a 256 ~/Documents/tutor-ia-corpus/tutor-2026-08-23_1611.dump
 
 ### 2. Borrar el release, su tag y la rama del remoto
 
-Las refs locales ya se borraron; estas son las del servidor.
+Las refs locales ya se habían borrado; estas eran las del servidor.
 
 ```
 gh release delete corpus-2026-08-23 --repo Nachodusan/tutor-ia --cleanup-tag --yes
@@ -73,6 +85,8 @@ git push --force origin main
 ```
 
 ### 4. Recién ahí, hacer público el repo
+
+Y no antes: los tres pasos de arriba son los que deciden qué se publica.
 
 ```
 gh repo edit Nachodusan/tutor-ia --visibility public --accept-visibility-change-consequences
